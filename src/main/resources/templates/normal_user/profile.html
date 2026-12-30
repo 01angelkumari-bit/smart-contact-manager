@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::main})}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+</head>
+
+<body>
+
+<main>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+
+                <div class="card shadow">
+
+                    <!-- HEADER -->
+                    <div class="card-header text-center bg-primary text-white">
+                        <h3>My Profile</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- SUCCESS MESSAGE -->
+                        <div class="alert alert-success"
+                             th:if="${success}"
+                             th:text="${success}">
+                        </div>
+
+                        <!-- ERROR MESSAGE -->
+                        <div class="alert alert-danger"
+                             th:if="${error}"
+                             th:text="${error}">
+                        </div>
+
+
+                        <!-- PROFILE PICTURE SECTION -->
+                        <div class="text-center mb-4">
+
+                            <img th:src="@{/user/profile-image}"
+                                 alt="Profile Picture"
+                                 class="rounded-circle border shadow"
+                                 width="150"
+                                 height="150"
+                                 style="object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/150x150?text=Profile';">
+
+                            <h5 class="mt-3" th:text="${user.name}"></h5>
+
+                            <p class="text-muted" th:text="${user.email}"></p>
+
+                            <!-- IMAGE UPLOAD FORM -->
+                            <form th:action="@{/user/update-profile-image}"
+                                  method="post"
+                                  enctype="multipart/form-data"
+                                  class="mt-3">
+
+                                <div class="mb-3">
+
+                                    <input type="file"
+                                           name="profileImage"
+                                           class="form-control"
+                                           accept="image/jpeg,image/png,image/webp"
+                                           required>
+
+                                    <small class="text-muted">
+                                        JPG, PNG or WEBP. Maximum size: 5 MB.
+                                    </small>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+                                    <i class="fas fa-upload"></i>
+                                    Upload Profile Picture
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <hr>
+
+
+                        <!-- EDIT PROFILE FORM -->
+                        <h5 class="mb-3">Edit Personal Information</h5>
+
+                        <form th:action="@{/user/update-profile}"
+                              method="post">
+
+                            <!-- NAME -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       name="name"
+                                       class="form-control"
+                                       th:value="${user.name}"
+                                       required
+                                       minlength="2"
+                                       maxlength="50">
+
+                            </div>
+
+
+                            <!-- EMAIL (READ ONLY) -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       th:value="${user.email}"
+                                       readonly>
+
+                                <small class="text-muted">
+                                    Email can be changed from account settings.
+                                </small>
+
+                            </div>
+
+
+                            <!-- ABOUT -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    About Me
+                                </label>
+
+                                <textarea name="about"
+                                          class="form-control"
+                                          rows="4"
+                                          maxlength="500"
+                                          th:text="${user.about}"></textarea>
+
+                            </div>
+
+
+                            <!-- BUTTONS -->
+                            <!-- BUTTONS -->
+                            <div class="d-flex justify-content-center flex-wrap gap-2">
+
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-save me-1"></i>
+                                    Save Changes
+                                </button>
+
+                                <a th:href="@{/user/account-settings}"
+                                   class="btn btn-warning">
+                                    <i class="bi bi-gear me-1"></i>
+                                    Account Settings
+                                </a>
+
+                                <a th:href="@{/user/dashboard}"
+                                   class="btn btn-secondary">
+                                    <i class="bi bi-house me-1"></i>
+                                    Dashboard
+                                </a>
+
+                            </div>
+                        </form>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

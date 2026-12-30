@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <div class="container py-5" style="max-width:850px;">
+
+        <a th:href="@{/user/contact/{id}(id=${contact.cid})}"
+           class="text-decoration-none">
+            ← Back to Contact Details
+        </a>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
+
+            <h3 class="mb-2">Update Contact</h3>
+
+            <p class="text-muted mb-4">
+                Make changes to your saved contact information.
+            </p>
+
+            <form th:action="@{/user/update-contact/{id}(id=${contact.cid})}"
+                  th:object="${contact}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text"
+                               th:field="*{name}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Second Name</label>
+                        <input type="text"
+                               th:field="*{second_name}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nickname</label>
+                        <input type="text"
+                               th:field="*{nick_name}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Work</label>
+                        <input type="text"
+                               th:field="*{work}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email"
+                               th:field="*{email}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel"
+                               th:field="*{phoneNumber}"
+                               class="form-control"
+                               placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Address</label>
+                        <textarea th:field="*{address}"
+                                  class="form-control"
+                                  rows="2"
+                                  placeholder="Enter address"></textarea>
+                    </div>
+
+                    <!-- Existing image -->
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">Current Profile Image</label>
+
+                        <div th:if="${contact.imageUrl != null and !#strings.isEmpty(contact.imageUrl)}">
+
+                            <img th:src="@{/user/contact-image/{id}(id=${contact.cid})}"
+                                 alt="Current contact image"
+                                 style="width:130px;height:130px;object-fit:cover;border-radius:12px;">
+                        </div>
+
+                        <p th:unless="${contact.imageUrl != null and !#strings.isEmpty(contact.imageUrl)}"
+                           class="text-muted">
+                            No profile image uploaded.
+                        </p>
+
+                    </div>
+
+                    <!-- Upload new image -->
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">Choose New Profile Image</label>
+
+                        <input type="file"
+                               name="imageFile"
+                               id="imageFile"
+                               class="form-control"
+                               accept="image/png,image/jpeg,image/webp">
+
+                        <small class="text-muted">
+                            Select JPG, PNG or WEBP image. Maximum size: 5 MB.
+                            Leave empty to keep the current image.
+                        </small>
+
+                        <!-- Preview of newly selected image -->
+                        <div class="mt-2">
+
+                            <img id="imagePreview"
+                                 alt="New image preview"
+                                 style="width:130px;height:130px;object-fit:cover;border-radius:12px;display:none;">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 mb-4">
+                        <label class="form-label">About</label>
+                        <textarea th:field="*{about}"
+                                  class="form-control"
+                                  rows="4"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a th:href="@{/user/contact/{id}(id=${contact.cid})}"
+                   class="btn btn-light border">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageFile");
+        const imagePreview = document.getElementById("imagePreview");
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = "block";
+            } else {
+                imagePreview.removeAttribute("src");
+                imagePreview.style.display = "none";
+            }
+
+        });
+    </script>
+
+</main>
+
+</body>
+</html>

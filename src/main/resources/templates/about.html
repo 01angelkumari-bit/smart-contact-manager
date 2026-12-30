@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org"       th:replace="~{base :: layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <div class="container">
+
+        <h1 class="text-primary fw-bold">
+            About Us
+        </h1>
+
+        <hr>
+
+        <p class="lead">
+            Welcome to Contact Manager.
+        </p>
+
+        <p>
+            Contact Manager is a web application developed using
+            Java, Spring Boot, Spring MVC, Hibernate and MySQL.
+        </p>
+
+        <p>
+            It allows users to store, manage, update and organize
+            their personal contacts efficiently.
+        </p>
+
+        <a th:href="@{/}" class="btn btn-primary mt-3">
+            Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

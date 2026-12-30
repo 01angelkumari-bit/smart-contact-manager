@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org"       th:replace="~{base :: layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <section class="home-section">
+
+        <div class="container">
+
+            <div class="home-content">
+
+                <p class="welcome-text">
+                    WELCOME TO SMART CONTACT MANAGER
+                </p>
+
+                <h1>
+                    Your Contacts.<br>
+                    All in One Place.
+                </h1>
+
+                <p class="home-description">
+                    Keep your important connections organized.
+                    Manage, update and access your contacts
+                    whenever you need them.
+                </p>
+
+                <div class="home-buttons">
+
+                    <a th:href="@{/signup}" class="primary-btn">
+                        Get Started
+                    </a>
+
+                    <a th:href="@{/about}" class="secondary-btn">
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

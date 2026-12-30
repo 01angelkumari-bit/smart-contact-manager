@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <section class="signup-page">
+
+        <!-- SESSION MESSAGE -->
+        <div th:if="${message}"
+             th:classappend="${'alert-' + message.type}"
+             class="alert alert-dismissible fade show"
+             role="alert">
+
+            <span th:text="${message.content}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+
+        </div>
+
+        <!-- GENERAL ERROR -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             role="alert"
+             th:text="${error}">
+        </div>
+
+        <div class="signup-card">
+
+            <!-- LEFT BRANDING PANEL -->
+
+            <div class="signup-intro">
+
+                <div class="signup-brand">
+                    <i class="bi bi-person-lines-fill"></i>
+                    Smart Contact Manager
+                </div>
+
+                <div class="intro-content">
+
+                    <span class="intro-label">STAY CONNECTED</span>
+
+                    <h1>Your people,<br>your space.</h1>
+
+                    <p>
+                        A simpler way to organize your relationships.
+                        Keep your important contacts close and
+                        manage everything from one place.
+                    </p>
+
+                    <div class="intro-features">
+
+                        <div class="intro-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Organize all your contacts
+                        </div>
+
+                        <div class="intro-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Find people whenever you need
+                        </div>
+
+                        <div class="intro-feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Keep your information together
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="intro-bottom">
+                    Made to keep you connected.
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT REGISTRATION FORM -->
+
+            <div class="signup-form-area">
+
+                <div class="form-heading">
+
+                    <span class="form-small-heading">GET STARTED</span>
+
+                    <h2>Create your account</h2>
+
+                    <p>Fill in your details to get started.</p>
+
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form th:action="@{/do_register}"
+                      method="post"
+                      th:object="${user}">
+
+
+                    <!-- NAME -->
+
+                    <div class="signup-field">
+
+                        <label for="name">Full Name</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-person"></i>
+
+                            <input type="text"
+                                   id="name"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   required
+                                   minlength="2"
+                                   maxlength="50">
+
+                        </div>
+
+                        <small class="text-danger"
+                               th:if="${#fields.hasErrors('name')}"
+                               th:errors="*{name}">
+                        </small>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="signup-field">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   placeholder="name@example.com"
+                                   required>
+
+                        </div>
+
+                        <small class="text-danger"
+                               th:if="${#fields.hasErrors('email')}"
+                               th:errors="*{email}">
+                        </small>
+
+                        <small class="text-danger"
+                               th:if="${emailError}"
+                               th:text="${emailError}">
+                        </small>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="signup-field">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   th:field="*{password}"
+                                   class="form-control"
+                                   placeholder="Create a password"
+                                   minlength="8"
+                                   maxlength="64"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('password', this)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <small class="field-hint">
+                            Use at least 8 characters.
+                        </small>
+
+                        <small class="text-danger"
+                               th:if="${#fields.hasErrors('password')}"
+                               th:errors="*{password}">
+                        </small>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="signup-field">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-shield-lock"></i>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   class="form-control"
+                                   placeholder="Re-enter your password"
+                                   minlength="8"
+                                   maxlength="64"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('confirmPassword', this)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <small class="text-danger"
+                               th:if="${passwordError}"
+                               th:text="${passwordError}">
+                        </small>
+
+                    </div>
+
+
+                    <!-- ABOUT -->
+
+                    <div class="signup-field">
+
+                        <label for="about">
+                            About You <span>(Optional)</span>
+                        </label>
+
+                        <textarea id="about"
+                                  th:field="*{about}"
+                                  class="form-control about-input"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Tell us a little about yourself..."></textarea>
+
+                        <small class="text-danger"
+                               th:if="${#fields.hasErrors('about')}"
+                               th:errors="*{about}">
+                        </small>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms-area">
+
+                        <input type="checkbox"
+                               id="terms"
+                               required>
+
+                        <label for="terms">
+                            I agree to the Terms of Service and
+                            Privacy Policy.
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit" class="create-account-btn">
+
+                        Create Account
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- LOGIN LINK -->
+
+                    <div class="signin-text">
+
+                        Already have an account?
+
+                        <a th:href="@{/login}">Sign in</a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PASSWORD VISIBILITY -->
+
+    <script>
+
+        function togglePassword(inputId, button) {
+
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                button.innerHTML =
+                    '<i class="bi bi-eye-slash"></i>';
+
+            } else {
+
+                input.type = "password";
+
+                button.innerHTML =
+                    '<i class="bi bi-eye"></i>';
+
+            }
+
+        }
+    </script>
+</main>
+</body>
+</html>

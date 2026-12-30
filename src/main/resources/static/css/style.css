@@ -1,0 +1,884 @@
+/* =========================================
+
+GENERAL STYLING
+========================================= */
+
+{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7f6;
+    color: #263638;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+2. NAVBAR
+========================================= */
+
+.custom-navbar {
+    background-color: #087f83;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.navbar-brand i {
+    margin-right: 7px;
+}
+
+.nav-link {
+    color: #e8f5f5 !important;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 20px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+.signup-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #087f83;
+    padding: 9px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 20px;
+    transition: 0.2s;
+}
+
+.signup-btn:hover {
+    background-color: #e5f2f1;
+    color: #06696d;
+}
+
+/* =========================================
+3. HOME PAGE
+========================================= */
+
+.home-section {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    padding: 75px 0;
+    background-color: #f5f7f6;
+}
+
+.home-content {
+    max-width: 680px;
+}
+
+.welcome-text {
+    color: #087f83;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.home-content h1 {
+    color: #263638;
+    font-size: 56px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.home-description {
+    color: #687778;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-bottom: 32px;
+}
+
+/* HOME BUTTONS */
+
+.home-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    display: inline-block;
+    background-color: #087f83;
+    color: #ffffff;
+    padding: 13px 27px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: #06696d;
+    color: #ffffff;
+}
+
+.secondary-btn {
+    display: inline-block;
+    border: 1px solid #087f83;
+    color: #087f83;
+    padding: 13px 27px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.secondary-btn:hover {
+    background-color: #087f83;
+    color: #ffffff;
+}
+
+/* HOME FEATURE CARDS */
+
+.home-features {
+    padding: 30px 0 70px;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 28px;
+    border: 1px solid #e7ecea;
+    border-radius: 8px;
+    height: 100%;
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card i {
+    font-size: 27px;
+    color: #087f83;
+    margin-bottom: 15px;
+}
+
+.feature-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #263638;
+}
+
+.feature-card p {
+    color: #778383;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* =========================================
+4. ABOUT PAGE
+========================================= */
+
+.about-section {
+    min-height: 75vh;
+    padding: 75px 0;
+}
+
+.about-section h1 {
+    color: #263638;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.about-section p {
+    color: #687778;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================================
+5. REGISTRATION PAGE
+========================================= */
+
+.signup-page {
+    min-height: 90vh;
+    background-color: #f3f5f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    background-color: #ffffff;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(25, 45, 50, 0.09);
+}
+
+/* LEFT BRANDING PANEL */
+
+.signup-intro {
+    background-color: #087f83;
+    color: #ffffff;
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.signup-brand {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.signup-brand i {
+    font-size: 23px;
+    margin-right: 8px;
+}
+
+.intro-content {
+    margin: 55px 0;
+}
+
+.intro-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #bce4df;
+}
+
+.intro-content h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+.intro-content p {
+    color: #d6eeeb;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.intro-features {
+    margin-top: 35px;
+}
+
+.intro-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #f0f8f7;
+}
+
+.intro-feature i {
+    color: #a9e0c7;
+    font-size: 17px;
+}
+
+.intro-bottom {
+    font-size: 13px;
+    color: #c2e3df;
+}
+
+/* RIGHT FORM PANEL */
+
+.signup-form-area {
+    padding: 42px 55px;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-small-heading {
+    color: #087f83;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.form-heading h2 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #263638;
+    margin: 9px 0;
+}
+
+.form-heading p {
+    color: #818b8c;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* INPUT FIELDS */
+
+.signup-field {
+    margin-bottom: 18px;
+}
+
+.signup-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #354547;
+    margin-bottom: 8px;
+}
+
+.signup-field label span {
+    color: #929b9c;
+    font-weight: 400;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper > i {
+    position: absolute;
+    left: 14px;
+    color: #899596;
+    font-size: 16px;
+    z-index: 2;
+}
+
+.input-wrapper .form-control {
+    height: 46px;
+    padding: 10px 42px;
+    border: 1px solid #dce3e2;
+    border-radius: 6px;
+    font-size: 13px;
+    background-color: #fcfdfd;
+}
+
+.signup-field .form-control:focus {
+    border-color: #087f83;
+    box-shadow: 0 0 0 3px rgba(8, 127, 131, 0.10);
+    background-color: #ffffff;
+}
+
+.signup-field .form-control::placeholder {
+    color: #a7b0b0;
+}
+
+.field-hint {
+    display: block;
+    color: #929b9c;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* PASSWORD TOGGLE */
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #7b8889;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* ABOUT TEXTAREA */
+
+.about-input {
+    min-height: 85px;
+    resize: vertical;
+    padding: 12px !important;
+    border: 1px solid #dce3e2;
+    border-radius: 6px;
+    font-size: 13px;
+    background-color: #fcfdfd;
+}
+
+/* TERMS */
+
+.terms-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 22px 0;
+}
+
+.terms-area input {
+    margin-top: 4px;
+    accent-color: #087f83;
+}
+
+.terms-area label {
+    font-size: 12px;
+    color: #727e7f;
+    line-height: 1.6;
+}
+
+/* SUBMIT BUTTON */
+
+.create-account-btn {
+    width: 100%;
+    border: none;
+    background-color: #087f83;
+    color: #ffffff;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.create-account-btn:hover {
+    background-color: #06696d;
+}
+
+.create-account-btn i {
+    margin-left: 8px;
+}
+
+/* SIGN IN LINK */
+
+.signin-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #7c8788;
+    font-size: 13px;
+}
+
+.signin-text a {
+    color: #087f83;
+    font-weight: 600;
+}
+
+.signin-text a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+6. FOOTER
+========================================= */
+
+.site-footer {
+    border-top: 1px solid #e5eae8;
+    padding: 22px 0;
+    text-align: center;
+    color: #858b94;
+    font-size: 13px;
+    background-color: #ffffff;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* =========================================
+7. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .signup-card {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+    }
+
+    .signup-intro {
+        padding: 30px;
+    }
+
+    .intro-content {
+        margin: 35px 0;
+    }
+
+    .intro-content h1 {
+        font-size: 34px;
+    }
+
+    .intro-bottom {
+        display: none;
+    }
+
+    .signup-form-area {
+        padding: 35px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .home-content h1 {
+        font-size: 42px;
+    }
+
+    .home-description {
+        font-size: 16px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .signup-btn {
+        margin: 8px 0;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .home-section {
+        padding: 55px 0;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
+
+    .signup-page {
+        padding: 20px 12px;
+    }
+
+    .signup-intro {
+        padding: 25px;
+    }
+
+    .signup-form-area {
+        padding: 28px 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 25px;
+    }
+
+}
+/* =====================================
+USER DASHBOARD
+===================================== */
+
+.dashboard-wrapper {
+    background-color: #f5f7f6;
+    min-height: 85vh;
+    padding: 45px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #263638;
+}
+
+.welcome-card {
+    background: linear-gradient(120deg, #087f83, #075e63);
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(8, 127, 131, 0.12);
+}
+
+.welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.welcome-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.welcome-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.welcome-description {
+    margin: 12px 0 0;
+    opacity: 0.85;
+}
+
+.profile-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: white;
+    color: #087f83;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.dashboard-heading h4 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dashboard-heading p,
+.section-description {
+    color: #8291a3;
+    font-size: 14px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    height: 100%;
+    border: 1px solid #edf0f0;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card p {
+    color: #8291a3;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2,
+.stat-card h5 {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.blue-icon {
+    background: #e7efff;
+    color: #3767c7;
+}
+
+.green-icon {
+    background: #e3f7ed;
+    color: #239b62;
+}
+
+.orange-icon {
+    background: #fff0df;
+    color: #e18a28;
+}
+
+.section-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    height: 100%;
+    border: 1px solid #edf0f0;
+}
+
+.section-card h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.action-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #f8fafc;
+    margin-bottom: 12px;
+}
+
+.action-link h6 {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.action-link small {
+    color: #8291a3;
+}
+
+.action-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    color: #087f83;
+}
+
+.coming-soon {
+    font-size: 11px;
+    color: #8291a3;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.profile-detail {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f4;
+    overflow-wrap: anywhere;
+}
+
+.profile-detail small {
+    color: #8291a3;
+    font-size: 12px;
+}
+
+.profile-detail div {
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.dashboard-footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #8291a3;
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .dashboard-wrapper {
+        padding: 25px 0;
+    }
+
+    .welcome-card {
+        padding: 25px;
+    }
+
+    .welcome-card h2 {
+        font-size: 23px;
+    }
+
+    .section-card {
+        padding: 20px;
+    }
+
+    .coming-soon {
+        font-size: 10px;
+    }
+
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-icon {
+    font-size: 65px;
+    opacity: 0.9;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.admin-stat-card h6 {
+    color: #777;
+    margin-top: 15px;
+}
+
+.admin-stat-card h2 {
+    font-weight: 700;
+    color: #263238;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2f1;
+    color: #00897b;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.active-icon {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.inactive-icon {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.admin-table-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.admin-table-card h4 {
+    font-weight: 650;
+    color: #263238;
+}
+
+.admin-table-card thead {
+    background: #f5f7f8;
+}
+
+.admin-table-card th {
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px;
+}
+
+.admin-table-card td {
+    padding: 15px;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background: #e0f2f1;
+    color: #00897b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}

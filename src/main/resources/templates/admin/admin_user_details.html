@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::main})}">
+
+<body>
+
+<main>
+
+    <div class="container dashboard-wrapper">
+
+        <div class="admin-table-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3>User Details</h3>
+
+                <a th:href="@{/admin/dashboard}"
+                   class="btn btn-outline-secondary">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <strong>User ID:</strong>
+                <span th:text="${user.id}"></span>
+            </div>
+
+            <div class="mb-3">
+                <strong>Name:</strong>
+                <span th:text="${user.name}"></span>
+            </div>
+
+            <div class="mb-3">
+                <strong>Email:</strong>
+                <span th:text="${user.email}"></span>
+            </div>
+
+            <div class="mb-3">
+                <strong>Role:</strong>
+                <span th:text="${user.role}"></span>
+            </div>
+
+            <div class="mb-3">
+                <strong>Account Status:</strong>
+
+                <span th:if="${user.enabled}"
+                      class="badge bg-success">Active</span>
+
+                <span th:unless="${user.enabled}"
+                      class="badge bg-danger">Inactive</span>
+            </div>
+
+            <div class="mb-3">
+                <strong>About:</strong>
+                <p th:text="${user.about}"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
