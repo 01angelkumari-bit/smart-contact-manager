@@ -520,4 +520,6 @@ Developed as a hands-on Java and Spring Boot backend engineering project.
 **Database:** MySQL
 ---
 ## License
-This project is currently intended for educational and portfolio purposes.
+Copyright (c) 2026.
+This project is developed for educational, learning, and professional portfolio demonstration purposes.
+All rights reserved. No permission is granted to reproduce, distribute, or commercially use this project without prior permission from the author.
