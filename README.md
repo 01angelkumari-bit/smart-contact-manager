@@ -411,6 +411,40 @@ http://localhost:8282
 Register a new account and start managing your contacts.
 
 ---
+## Application Screenshots
+
+### 1. About Page
+![About Page](screenshots/01_about.png)
+
+### 2. User Registration
+![Signup Page](screenshots/02_signup.png)
+
+### 3. User Login
+![Login Page](screenshots/03_login.png)
+
+### 4. User Dashboard
+![User Dashboard](screenshots/04_user_dashboard.png)
+
+### 5. Profile Management
+![Profile Upload](screenshots/05_user_profile_upload.png)
+
+### 6. Account Settings
+![Account Settings](screenshots/06_acccount_Settings.png)
+
+### 7. Add Contact
+![Add Contact](screenshots/07_user_add_contact.png)
+
+### 8. Contact Management
+![Added Contact](screenshots/08_added_contact.png)
+
+### 9. Updated User Dashboard
+![Updated Dashboard](screenshots/09_updated_user_dashboard.png)
+
+### 10. Admin Dashboard
+![Admin Dashboard](screenshots/10_admin_dashboard.png)
+
+### 11. Admin User Management
+![Admin User View](screenshots/11_admin_to_user_view.png)
 
 ## Future Implementations / Roadmap
 
